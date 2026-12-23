@@ -12,11 +12,10 @@
 
 ::: warning
 
-表单会根据使用的组件类型自动校验数据类型，也可以通过`requiredType`字段覆盖默认的校验数据类型`string`
+必填校验按[组件类型](../api/#type)选择默认类型。数字选项可设置 `requiredType: 'number'`。该设置不会将输入框的字符串转成数字。
 
 :::
 
->
 
 ```js
 [
@@ -26,7 +25,7 @@
 		name: '名称',
 		placeholder: '这是覆盖默认的占位符',
 		required: true,
-		requiredType: 'number',
+		requiredType: 'string',
 	},
 ]
 ```
@@ -63,7 +62,7 @@
 		model="form"
 		:form-props="formProps"
 		:form="originData"
-		:action-props="actionProps"
+		@submit="handleSubmit"
 		:show-footer="true"
 		enable-spin
 	/>

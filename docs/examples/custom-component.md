@@ -1,6 +1,6 @@
-## 获取组件的 ref实例
+# 自定义组件与实例引用
 
-### 增量更新
+## 获取字段实例
 
 通过选择框的 onChange 事件更新form结构
 ::: warning
@@ -111,9 +111,9 @@ export default {
 ```
 
 :::
-## 如果是系统注册的自定义组件还可以通过useFormValues获取表单值
+## 在自定义组件中读取表单值
 ::: warning
- 注意：请在组件中引入useFormValues函数；否则会抛出错误。
+在 FlyElForm 的后代组件中调用 `useFormValues()`。在表单上下文外调用会抛出错误。
 :::
 
 ```vue

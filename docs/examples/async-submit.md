@@ -1,6 +1,6 @@
-# asyncSubmit 同步获取 表单校验结果和表单数据
+# 异步提交与校验
 
-`submit` 方法触发form 提交事件，之后组件通过事件抛出结果，`asyncSubmit` 方法返回校验结果和表单数据
+`submit()` 通过事件返回校验结果。`asyncSubmit()` 返回 Promise，不会再触发提交事件。校验失败时读取 `errors`，校验成功后再调用业务保存接口。
 
 ```js
 async asyncSubmit() {

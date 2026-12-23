@@ -22,9 +22,9 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 export default {
-  name: 'label-item',
+  name: 'LabelItem',
   props: {
     title: {
       type: String,

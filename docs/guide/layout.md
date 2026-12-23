@@ -12,8 +12,8 @@
 {
 	type: 'el-row',
 	componentProps: {
-		gutter: 0,
-		// 如果不传值，默认为0
+		gutter: 10,
+		// 覆盖 formRowProps 中的默认间距
 	}
 }
 
@@ -34,7 +34,7 @@
 
 ### el-row/el-col
 
-在`mode='form'`时，可以使用`el-row`和`el-col`作为`type`类型进行嵌套排版
+将行节点的 `type` 设为 `el-row`，把字段放入 `children`。组件会自动为每个字段创建 ElCol。
 
 ```js
 ;[
@@ -86,7 +86,6 @@
 		model="form"
 		:form-props="formProps"
 		:form="originData"
-		:action-props="actionProps"
 		:show-footer="true"
 		enable-spin
 		:form-row-props="{

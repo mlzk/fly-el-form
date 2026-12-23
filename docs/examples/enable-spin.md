@@ -1,6 +1,6 @@
 # enableSpin 加载旋转动画示例
 
-当 `model="form"` 且启用 `enable-spin` 时，若表单配置中存在 `source.requestFunction` 数据源请求，组件会在初始化请求期间展示 loading spin 遮罩。
+当 `model="form"` 且启用 `enable-spin` 时，若表单配置中存在 `source.requestFunction` 数据源请求，组件在初始化、手动刷新和联动请求期间显示加载遮罩。搜索模式不显示遮罩。单独查看某个字段可调用 `isSourceLoading(key)`。
 
 :::demo
 ```vue

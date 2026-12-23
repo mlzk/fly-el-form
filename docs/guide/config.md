@@ -42,7 +42,7 @@
 			</label-item>
 			<label-item
 				title="动态修改工种数据源"
-				tips="静态数据可以通过更改form数据来完成，如果是使用source配置的请求方法，可以通过 this.$refs.queryForm.updateSources('key')来重新获取"
+				tips="静态数据可以通过更改form数据来完成，如果是使用source配置的请求方法，可以通过 this.$refs.queryForm.updateRequestSource('key')来重新获取"
 			>
 				<el-button @click="changeSource">修改数据源</el-button>
 			</label-item>

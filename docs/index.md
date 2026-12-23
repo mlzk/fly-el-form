@@ -2,53 +2,67 @@
 layout: home
 
 title: Fly-El-Form
-titleTemplate:  element-plus的 JSON To Form 轻量化表单组件。
+titleTemplate: Vue 3 和 Element Plus 配置式表单
 
 hero:
   name: "Fly-El-Form"
   text: "轻量化表单组件"
-  tagline: "表单结构由配置驱动，把渲染、校验、数据回填、联动请求都收敛到一套配置与统一接口里，适合字段多且存在联动/异步数据源的业务场景。"
-		
+  tagline: "用 Vue 3 和 Element Plus 构建表单。通过字段配置管理校验、编辑回填和远程选项联动。"
+
   image: /logo.svg
-	actions:
+  actions:
     - theme: brand
       text: 安装
-      link: /guide/install
+      link: "#安装"
     - theme: alt
       text: API
-      link: /guide/api
+      link: /api/
+    - theme: alt
+      text: 体验联动
+      link: /examples/linked-fields
 
 
 ---
-## Install 安装
+## 安装
+
+本站示例运行的是本地 0.0.34 源码。下方命令安装 npm 已发布版本。使用自动联动、局部回填或类型声明前，请核对已安装的版本。
 
 ```bash
-npm install fly-el-form --save
+npm install fly-el-form element-plus @element-plus/icons-vue
 ```
 
-### Import 全局引入
+## Vue 3 全局注册
 
-```js
-// main.js
-// ...引入vue和ElementPlus之后 这里需要 全局引入ElementPlus和@element-plus/icons-vue
-// 引入组件库
-import FlyElForm from "fly-el-form";
-import 'fly-el-form/lib/style.css';
+```ts
+import { createApp } from 'vue'
+import ElementPlus from 'element-plus'
+import { QuestionFilled } from '@element-plus/icons-vue'
+import FlyElForm from 'fly-el-form'
+import 'element-plus/dist/index.css'
+import 'fly-el-form/lib/style.css'
+import App from './App.vue'
 
-Vue.use(FlyElForm);
-
+const app = createApp(App)
+app.component('QuestionFilled', QuestionFilled)
+app.use(ElementPlus).use(FlyElForm).mount('#app')
 ```
-## Usage 使用
 
-配置好form，在模板中使用
+## 绑定字段配置
+
+将字段数组传给 `form`，通过 `v-model` 读写表单值。
 
 ```vue 
+<script setup>
+import { ref } from 'vue'
+const values = ref({})
+const originData = [{ name: '名称', key: 'name', type: 'el-input' }]
+</script>
 <template>
-	<fly-el-form model="form" :form="originData" />
+	<fly-el-form v-model="values" :form="originData" />
 </template>
 
 ```
-## Example 示例
+## 编辑表单示例
 :::demo
 
 ```vue

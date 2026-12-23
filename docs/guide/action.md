@@ -69,7 +69,7 @@ action: ['submit', 'reset',...]
 		ref="formRef"
 		class="my-edit-form"
 		model="form"
-		:form-props="formProps"
+		:form-props="{ labelPosition: 'top' }"
 		:form="originData"
 		:action-props="actionProps"
 		:action="action"

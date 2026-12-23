@@ -13,6 +13,10 @@ function getComponentsSidebar() {
 					link: '/guide/mode',
 				},
 				{
+					text: '常用配置',
+					link: '/guide/config',
+				},
+				{
 					text: '布局排版',
 					link: '/guide/layout',
 				},
@@ -46,33 +50,15 @@ function getComponentsSidebar() {
 	]
 }
 
-function getGuideSidebar() {
-	return [
-		{
-			text: '指南',
-			items: [
-				{
-					text: '文档1',
-					link: '/guide/',
-				},
-				{
-					text: '文档2',
-					link: '/guide/button',
-				},
-				{
-					text: '文档3',
-					link: '/guide/modal',
-				},
-			],
-		},
-	]
-}
-
 function getExamplesSidebar() {
 	return [
 		{
 			text: '示例',
 			items: [
+				{
+					text: '自动联动与失败重试',
+					link: '/examples/linked-fields',
+				},
 				{
 					text: '上传',
 					link: '/examples/upload',

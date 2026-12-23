@@ -33,78 +33,55 @@
   width: 200px;
   margin-right: 12px;
 }
-.fly-form .ivu-cascader {
-  line-height: inherit;
-}
-.fly-form .ivu-input-number {
-  width: 100% !important;
-}
-.fly-form .ivu-select-input {
-  background-color: #041538 !important;
-  height: 30px !important;
-  color: #fff !important;
-}
-.fly-form .ivu-input-word-count {
-  background: none;
-}
-.fly-form .ivu-input-type-textarea .ivu-input {
-  height: auto !important;
-}
-
 .fly-form-footer {
   padding: 0 10px;
 }
 .fly-form-footer .el-button {
   margin: 0 5px;
 }
-.fly-form-footer .el-button.last-child {
+.fly-form-footer .el-button:last-child {
   margin-right: 0;
 }
-
-.my-form-spin-icon-load {
-  animation: ani-form-spin 1s linear infinite;
-}
-
 @keyframes ani-form-spin {
-  from {
+from {
     transform: rotate(0deg);
-  }
-  50% {
+}
+50% {
     transform: rotate(180deg);
-  }
-  to {
+}
+to {
     transform: rotate(360deg);
-  }
+}
+}
+.fly-form-spin-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--el-mask-color-extra-light, rgba(255, 255, 255, 0.6));
+  z-index: var(--el-index-normal, 1);
+}
+.fly-form-spin-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(0, 0, 0, 0.12);
+  border-top-color: var(--el-color-primary, #409eff);
+  border-radius: 50%;
+  animation: ani-form-spin 1s linear infinite;
 }
 .fly-form-hide-label .el-form-item__label {
   display: none !important;
 }
-
-.ivu-form-label-top .el-form-item__label {
-  text-align: left !important;
-}
-.ivu-form-label-top .ivu-form-item-content {
-  margin-left: 0 !important;
-}
-
-.ivu-form-label-right .el-form-item__label {
-  text-align: right !important;
-}
-
 .fly-search .el-form-item {
-  margin-bottom: 0px;
+  margin-bottom: 0;
 }
-.fly-search .ivu-form-item-error .ivu-select-arrow {
-  color: #808695;
-}
-.fly-search .ivu-form-item-error-tip {
-  display: none;
-}
-
 .fly-form-title {
   margin: 5px 0 !important;
 }
-
 .fly-form-buttons {
   display: inline-flex;
   width: auto !important;
@@ -112,7 +89,6 @@
 .fly-form-buttons .el-button:last-child {
   margin-right: 0;
 }
-
 .fly-form-item-tips {
   display: inline-flex;
   align-items: center;

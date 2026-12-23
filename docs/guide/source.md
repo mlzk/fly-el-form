@@ -2,7 +2,7 @@
 
 ## 简单数据
 
-简单数据可以通过配置`source``data`进行设置
+将静态选项放入 `source.data`。默认使用 `label` 和 `value`，也可以通过 `showName` 和 `showValue` 指定其他键名。
 
 ```js
 ;[
@@ -23,10 +23,6 @@
 				},
 			],
 		},
-		// 或者通过组件的props进行设置
-		// componentProps: {
-		// 	data: [],
-		// }
 		required: true,
 	},
 ]
@@ -41,7 +37,7 @@
 		model="form"
 		:form-props="formProps"
 		:form="originData"
-		:action-props="actionProps"
+		@submit="handleSubmit"
 		:show-footer="true"
 		enable-spin
 	/>
@@ -90,39 +86,10 @@ const handleReset = () => {
 
 ## 接口数据
 
-通过配置source的`requestFunction`进行设置
+配置 `source.requestFunction` 后，组件会在初始化时请求数据。接口返回对象时，用 `handle` 取出选项数组。请求失败时监听 `source-error`，再用 `updateRequestSource(key)` 重试。
 
-| 参数名称         | 类型           | 是否必选 | 说明                                                                                          |
-| :--------------- | :------------- | :------- | :-------------------------------------------------------------------------------------------- |
-| requestFunction  | async function |          | 获取数据的异步函数                                                                            |
-| params           | object         |          | 数据源的 API 接口静态参数                                                                     |
-| handle           | function       |          | 数据源的处理函数，第一个参数为接口返回的数据,第二个参数为请求参数，第三个参数是 form          |
-| effectKeys       | array          |          | form 中设置为请求参数的 key 集合，作为接口的请求参数参与请求                                  |
-| effectKeysHandle | function       |          | effectKeys 参数值的处理函数，接收一个包含以下参数的对象：{ params: 当前请求参数, formValues: 整个表单的值, sourceData: 所有数据源, effectKeys: 当前影响的键值数组 }，返回值作为请求方法的参数 |
-| data             | array          |          | 手动设置的数据源的数据（配合 showName/showValue）requestFunction 的优先级高于 data 设置的数据 |
+[完整参数表](../api/#source) · [自动联动与失败重试](../examples/linked-fields)
 
-示例
-
-```js
-{
-	{
-				name: '所属流程',
-				type: 'el-select',
-				key: 'type',
-				required: true,
-				requiredType: 'number',
-				source: {
-					requestFunction: async () => {
-						return http.get('/mock/allProcess')
-					},
-					handle: (res) => {
-						return res.data
-					},
-				},
-			},
-}
-
-```
 ### 示例
 :::demo
 
@@ -133,7 +100,7 @@ const handleReset = () => {
 		model="form"
 		:form-props="formProps"
 		:form="originData"
-		:action-props="actionProps"
+		@submit="handleSubmit"
 		:show-footer="true"
 		enable-spin
 	/>
@@ -196,11 +163,13 @@ const handleReset = () => {
 
 ## 联动数据源
 
-当前组件的数据源受到同表单其他字段值的影响
+以下示例保留手动指定刷新目标的写法。需要程序回填也能刷新时，请参考[自动联动示例](../examples/linked-fields)。
 
 ::: warning
 
-如果在`componentEvents`自定义`on-change`事件,该配置无效请手动使用ref调用`updateSource`方法主动触发数据源更新
+上游字段的 `effectKeys` 指定用户操作时要刷新的目标字段。下游字段的 `source.effectKeys` 指定请求需要的表单值。自定义 `onUpdate:modelValue` 会在内部更新后执行。
+
+下游字段可设置 `source.autoRefresh: true`，主动监听依赖值。此时无需在上游配置 `effectKeys`。程序回填、重置和外部模型更新也会在依赖值变化时触发刷新，已选值不会自动清空。该选项默认关闭。
 
 :::
 示例
@@ -271,7 +240,7 @@ const handleReset = () => {
 		model="form"
 		:form-props="formProps"
 		:form="originData"
-		:action-props="actionProps"
+		@submit="handleSubmit"
 		:show-footer="true"
 		enable-spin
 	/>

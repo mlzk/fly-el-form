@@ -7,29 +7,23 @@ export default defineConfig({
 	build: {
 		outDir: 'lib',
 		lib: {
-			entry: resolve(__dirname, 'src/index.js'),
+			entry: resolve(__dirname, 'src/index.ts'),
 			name: 'FlyElForm',
-			formats: ['es', 'umd'],
-			fileName: (format) => `fly-el-form.${format}.js`,
+			formats: ['es', 'umd', 'cjs'],
+			fileName: (format) =>
+				format === 'cjs' ? 'fly-el-form.cjs' : `fly-el-form.${format}.js`,
 		},
 		rollupOptions: {
-			external: ['vue'],
+			external: ['vue', 'element-plus'],
 			output: {
 				globals: {
 					vue: 'Vue',
+					'element-plus': 'ElementPlus',
 				},
 				// 确保启用命名导出
 				exports: 'named',
 			},
 		},
-		// 暂时关闭压缩以便调试
 		minify: false,
-		// minify: 'terser',
-		// terserOptions: {
-		// 	compress: {
-		// 		drop_console: true,
-		// 		drop_debugger: true,
-		// 	},
-		// },
 	},
 })

@@ -4,7 +4,7 @@ import sidebar from './configs/sidebar'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
 	title: 'Fly-El-Form',
-	description: 'JSON To Form 轻量化表单组件',
+	description: 'Vue 3 和 Element Plus 配置式表单',
 	markdown: {
 		config: (md) => {
 			md.use(demoblockPlugin)
@@ -14,12 +14,20 @@ export default defineConfig({
 		plugins: [demoblockVitePlugin()],
 	},
 	base: process.env.BASE || '/',
-	head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
+	transformHead({ siteData }) {
+		return [
+			['link', { rel: 'icon', type: 'image/svg+xml', href: siteData.base + 'logo.svg' }],
+		]
+	},
 	themeConfig: {
+		outline: { label: '本页目录' },
+		docFooter: { prev: '上一页', next: '下一页' },
+		sidebarMenuLabel: '目录',
+		returnToTopLabel: '回到顶部',
 		// https://vitepress.dev/reference/default-theme-config
 		nav: [
 			{ text: '主页', link: '/' },
-			{ text: 'API', link: '/api/index', activeMatch: '^/api/' },
+			{ text: 'API', link: '/api/', activeMatch: '^/api/' },
 			{
 				text: '指南',
 				link: '/guide/mode',
@@ -27,7 +35,7 @@ export default defineConfig({
 			},
 			{
 				text: '示例',
-				link: '/examples/upload',
+				link: '/examples/linked-fields',
 				activeMatch: '^/examples/',
 			},
 		],

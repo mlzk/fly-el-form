@@ -302,10 +302,7 @@ export default {
           { name: '椅子', id: 'chair' }
         ]
       }
-      // 通知组件更新
-      this.$nextTick(() => {
-        this.$refs.form.updateSources('product')
-      })
+      this.$refs.form.setKeyValue('product', undefined)
     }
   }
 }
@@ -327,5 +324,5 @@ export default {
 1. 要启用分组功能，需要设置 `custom: { group: true }`
 2. 分组数据源的格式必须是一个对象，其中键为分组名称，值为该分组的选项数组
 3. 每个选项必须包含 `showName` 和 `showValue` 指定的字段
-4. 动态更新数据源时，需要调用表单的 `updateSources` 方法
+4. 修改响应式 `source.data` 即可更新选项。也可以调用 `updateSource([{ key, value }])` 手动覆盖
 5. 可以通过 `optionSlot` 自定义选项的显示内容，支持复杂的布局和样式 

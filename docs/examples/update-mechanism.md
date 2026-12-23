@@ -1,219 +1,40 @@
-## 表单结构更新示例
+# 动态更新表单结构
 
-### 增量更新
+先填写名称，再点「添加备注」。同名字段会保留输入。填写备注后移除它，再次添加时会使用配置中的默认值。观察下方模型即可确认旧值是否已移除。
 
-通过选择框的 onChange 事件更新form结构
 :::demo
 
 ```vue
 <template>
-	<div class="update-demo">
-		<div class="demo-buttons" style="margin-bottom: 20px;">
-			<el-button @click="changeFormSchema">更新表单</el-button>
-		</div>
-		<fly-el-form
-			ref="form"
-			:form="formConfig"
-			:key="formConfigKey"
-			@submit="handleSubmit"
-		/>
-	</div>
+  <div>
+    <el-button @click="toggle">{{ fields.length === 1 ? '添加备注' : '移除备注' }}</el-button>
+    <FlyElForm v-model="model" :form="fields" :show-footer="false"
+      :form-props="{ labelPosition: 'top' }" />
+    <p>当前模型：{{ JSON.stringify(model) }}</p>
+  </div>
 </template>
 
-<script>
-export default {
-	name: 'UpdateBasicDemo',
-	data() {
-		return {
-			changeFlag: true,
-			formConfig: [
-				{
-					name: '姓名',
-					type: 'el-input',
-					key: 'name',
-					value: '',
-				},
-				{
-					name: '城市',
-					type: 'el-select',
-					key: 'city',
-					source: {
-						data: [
-							{ value: 'beijing', label: '北京' },
-							{ value: 'shanghai', label: '上海' },
-							{ value: 'guangzhou', label: '广州' },
-						],
-					},
-					componentEvents: {
-						onChange: (val) => {
-							this.changeFormSchema(val)
-						},
-					},
-				},
-				{
-					name: '年龄',
-					type: 'el-input-number',
-					required: true,
-					requiredType:'number',
-					key: 'age',
-					rules: [],
-				},
-			],
-			formConfigKey: 0,
-		}
-	},
-	methods: {
-		handleSubmit(val) {
-			console.log(val)
-		},
-		changeFormSchema(val) {
-			this.formConfig[0].name = '姓名2'
-			this.formConfig[2].rules = [
-				{ required: true, message: '请输入年龄' },
-				{
-          validator: (rule, value, callback) => {
-            if (value > 20) {
-              callback(new Error('年龄不能大于20'))
-            }
-            callback()
-					},
-				},
-				{
-					  type: 'number',
-					min: 18,
-					max: 100,
-					message: '年龄必须在18-100之间',
-					trigger: 'blur',
-				},
-			]
-		},
+<script setup>
+import { ref } from 'vue'
 
-		updateSource() {
-			// 更新数据源
-			this.$refs.form.updateSource([
-				{
-					key: 'city',
-					value: [
-						{ value: 'hangzhou', label: '杭州' },
-						{ value: 'nanjing', label: '南京' },
-						{ value: 'suzhou', label: '苏州' },
-					],
-				},
-			])
-		},
-	},
+const model = ref({})
+const name = { key: 'name', type: 'el-input', name: '名称', value: '' }
+const note = { key: 'note', type: 'el-input', name: '备注', value: '待确认' }
+const fields = ref([name])
+
+function toggle() {
+  fields.value = fields.value.length === 1 ? [name, note] : [name]
 }
 </script>
-
-<style>
-.update-demo {
-	padding: 20px;
-}
-.demo-buttons {
-	margin-top: 20px;
-}
-</style>
 ```
 
 :::
 
-### 通过 key更新
+## 选择更新方式
 
-通过更新key来更新form结构（不推荐，因为每次更新都会重新渲染整个表单，性能较差）
-:::demo
+- **字段增删**。替换 `form` 数组或修改响应式配置中的 `children`。不需要给整个组件更换 `:key`。
+- **暂时隐藏**。用 `hidden` 或 `visitable` 保留字段值。直接删除配置会移除字段值、校验规则、数据源和组件引用。
+- **只改值**。用 `patchFormValues` 更新已有字段。若刚刚添加字段，先 `await nextTick()` 等待新配置生效，再调用实例方法。
+- **更新选项**。静态选项可修改响应式 `source.data`，远程选项用 `updateRequestSource(key)` 重新获取。
 
-```vue
-<template>
-	<div class="update-demo">
-		<fly-el-form
-			ref="form"
-			:form="formConfig"
-			:key="formConfigKey"
-			@submit="handleSubmit"
-		/>
-		<div class="demo-buttons">
-			<el-button @click="updateForm">更新表单</el-button>
-		</div>
-	</div>
-</template>
-
-<script>
-export default {
-	name: 'UpdateBasicDemo',
-	data() {
-		return {
-			changeFlag: true,
-			formConfig: [
-				{
-					name: '姓名',
-					type: 'el-input',
-					key: 'name',
-					value: '',
-				},
-				{
-					name: '城市',
-					type: 'el-select',
-					key: 'city',
-					source: {
-						data: [
-							{ value: 'beijing', label: '北京' },
-							{ value: 'shanghai', label: '上海' },
-							{ value: 'guangzhou', label: '广州' },
-						],
-					},
-				},
-				{
-					name: '年龄',
-					type: 'el-input-number',
-					key: 'age',
-					rules: [{ required: true, message: '请输入年龄' }],
-				},
-			],
-			formConfigKey: 0,
-		}
-	},
-	methods: {
-		updateForm() {
-			// 更新表单值
-			const newConfig = this.formConfig.map((item) => {
-				if (item.key === 'name') {
-					return {
-						...item,
-						name: '姓名2',
-						componentProps: {
-							...item.componentProps,
-							maxlength: 20,
-							showWordLimit: true,
-						},
-					}
-				}
-				// if (item.key === 'city') {
-				// 	return {
-				// 		...item,
-				// 		value: val,
-				// 	}
-				// }
-				return item
-			})
-			newConfig[2].rules = [
-				{ required: true, message: '请输入年龄' },
-				{ min: 18, max: 100, message: '年龄必须在18-100之间' },
-			]
-			this.formConfig = newConfig
-			this.formConfigKey++
-		},
-	},
-}
-</script>
-
-<style>
-.update-demo {
-	padding: 20px;
-}
-.demo-buttons {
-	margin-top: 20px;
-}
-</style>
-```
-
-:::
+[查看表单方法](../guide/methods) · [查看字段控制](../guide/linkage)

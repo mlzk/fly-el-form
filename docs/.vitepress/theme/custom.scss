@@ -1,14 +1,59 @@
-/* .vitepress/theme/custom.css */
 :root {
-  --vp-c-brand-1: #06D6A0;
-  --vp-c-brand-2: #747bff;
-	--vp-c-white: #ffffff;
-  --vp-c-black: #373737;
+	--vp-c-brand-1: #00775e;
+	--vp-c-brand-2: #006850;
+	--vp-c-brand-3: #00775e;
 }
-// fix vb style
-.fly-form{
-ul{
-		padding: 0!important;
-		margin:  0!important;
+.dark {
+	--vp-c-brand-1: #5ce2bc;
+	--vp-c-brand-2: #71edcc;
+}
+.fly-form ul {
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+// API 参数表以说明列为主，窄屏允许方法名换行。
+.fly-api .vp-doc {
+	table {
+		display: table;
+		table-layout: fixed;
+		width: 100%;
+		margin: 16px 0 24px;
+	}
+	th,
+	td {
+		vertical-align: top;
+		padding: 10px 14px;
+		line-height: 1.65;
+		overflow-wrap: anywhere;
+	}
+	th:first-child {
+		width: 34%;
+	}
+	th:nth-child(2):not(:last-child) {
+		width: 18%;
+	}
+	td code {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	td:first-child code {
+		background: transparent;
+		padding: 0;
+		font-weight: 600;
+		color: var(--vp-c-text-1);
+	}
+	@media (max-width: 600px) {
+		th,
+		td {
+			padding: 8px 6px;
+			font-size: 13px;
+		}
+		th:first-child {
+			width: 35%;
+		}
+		th:nth-child(2):not(:last-child) {
+			width: 20%;
+		}
 	}
 }

@@ -1,11 +1,22 @@
 {
 	"name": "fly-el-form",
-	"version": "0.0.33",
+	"version": "0.0.34",
 	"private": false,
 	"author": "flycat",
 	"type": "module",
 	"description": "A Vue 3 library for building dynamic forms with Element Plus",
-	"main": "lib/fly-el-form.umd.js",
+	"main": "lib/fly-el-form.cjs",
+	"types": "lib/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./lib/index.d.ts",
+			"import": "./lib/fly-el-form.es.js",
+			"require": "./lib/fly-el-form.cjs",
+			"default": "./lib/fly-el-form.es.js"
+		},
+		"./lib/*": "./lib/*",
+		"./package.json": "./package.json"
+	},
 	"module": "lib/fly-el-form.es.js",
 	"files": [
 		"lib"
@@ -37,7 +48,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "run-p type-check \"build-only {@}\" --",
-		"build:lib": "vite build --config vite.lib.config.ts",
+		"build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json",
 		"docs:build": "npm run register:components && vitepress build docs --base /fly-el-form/",
 		"preview": "vite preview",
 		"test:unit": "vitest",

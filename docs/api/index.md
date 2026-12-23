@@ -1,292 +1,224 @@
-# 参数说明
+---
+title: API 参考
+pageClass: fly-api
+---
 
-## Props
+# API 参考
 
-| 参数               | 说明                                                                                                                                                                       | 类型    | 默认值                         | 可选值            |
-| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------- | :---------------- |
-| v-model            | 表单数据对象，用于绑定表单数据                                                                                                                                             | object  |                          |  |
-| model              | 表单模式                                                                                                                                                                   | string  | 'form'                         | 'form' / 'search' |
-| singleStepErrorTip | 是否启用单步错误提示 该属性用于定义是否启用单步错误提示。如果设置为 true，则只会依次提示第一个未通过的表单项。如果设置为 false，则会依次提示所有未通过的表单项。           | boolean | false                          | -                 |
-| inlineBlock        | 该属性用于定义行内换行模式。如果设置为 true，则表单控件会在同一行中显示，并根据内容自动换行。如果设置为 false，则表单控件会分行显示。                                      | boolean | false                          | -                 |
-| form               | 该属性用于定义表单数据。该属性必须是一个数组，数组的每个元素为一个对象，每个对象都表示一个表单项。                                                                         | Array   | -                              | -                 |
-| status             | 该属性用于定义表单的状态。可以为 'create' 添加状态，'edit' 编辑状态或 'view' 查看状态。默认为 'create' 添加状态。 影响按钮的文案                                           | string  | 'add'                          | 'create' / 'edit' |
-| formProps          | 该属性用于定义 element-plus form 表单的全量配置                                                                                                                            | Object  | {}                             | -                 |
-| formEvents         | 该属性用于定义表单的 element-plus form 表单的全量事件。可以设置表单提交、重置等事件的回调函数。默认为一个空对象。                                                          | Object  | {}                             | -                 |
-| showFooter         | 该属性用于定义是否展示表单底部。如果设置为 true，则会在表单底部显示一个操作按钮区域，用于提交、重置、取消等操作。如果设置为 false，则不会显示表单底部。                    | boolean | true                           | -                 |
-| footerRowProps     | 该属性用于定义表单底部的 Row 行配置。可以设置行的对齐方式、宽度、高度等。默认为一个空对象。                                                                                | Object  | {}                             | -                 |
-| action             | 表单操作按钮配置选项 该属性用于定义表单操作按钮。可以包含 'submit' 提交按钮，'reset' 重置按钮以及其他自定义按钮。默认只包含一个 'submit' 提交按钮。 顺序敏感可调整按钮顺序 | Array   | ['submit']                     | -                 |
-| actionProps        | 该属性用于定义表单操作按钮的配置。可以设置按钮的类型、大小、图标、文字等。默认为一个空对象。                                                                               | Object  | {}                             | -                 |
-| formRowProps       | 统一配置表单项的 Row 行配置。可以设置行的对齐方式、宽度、高度等。                                                                                                          | Object  | {gutter:10}                    | -                 |
-| formColProps       | 统一配置表单项的 Col 列配置。可以设置列的对齐方式、宽度、高度等。                                                                                                          | Object  | "{xs: 24,sm: 12,md: 12,lg: 6}" | -                 |
+`form` 定义字段结构，`v-model` 保存当前值，`ref` 用于回填、校验和刷新选项。以下说明对应本地源码 **0.0.34**，已发布版本可能不包含所有功能。
 
-## Form
+[字段配置](#form) · [数据源](#source) · [实例方法](#method) · [提交结果](#events) · [交互示例](../examples/linked-fields)
 
-| 参数名称        | 类型     | 是否必选 | 说明                                                                                                                                                                              |
-| :-------------- | :------- | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| name            | string   | true     | 显示在表单的 label 名称                                                                                                                                                           |
-| placeholder     | string   |          | 占位提示符 一般会根据 name 和类型自动生成                                                                                                                                         |
-| type            | string   | true     | 表单的类型，如 'Select'、'Input' 等                                                                                                                                               |
-| key             | string   | true     | 表单提交时的键名，对应表单数据对象的属性名                                                                                                                                        |
-| value           | any      |          | 表单的默认值                                                                                                                                                                      |
-| rules           | array    |          | 表单的校验规则                                                                                                                                                                    |
-| required        | boolean  |          | 表单是否必填 rules 的快捷设置                                                                                                                                                     |
-| effectKeys      | array    |          | 组件值发生变化之后影响的字段数据源例如 on-change 之后触发effectKeys中联动组件key的数据源刷新(如果在componentEvents自定义on-change事件该配置无效请手动使用ref方法调用updateSource) |
-| componentProps  | object   |          | 表单组件的 props 配置，如 'filterable'、'clearable' 等 （type==='el-row'时作为el-row的props）                                                                                     |
-| componentEvents | object   |          | 表单组件的事件，如 'on-change'、'on-input' 等                                                                                                                                     |
-| formItemProps   | Object   |          | 该属性用于定义表单项的配置。可以设置表单项的布局、宽度、高度、对齐方式、标签等。默认为一个空对象。优先级高于formProps {}                                                          | -   |
-| source          | object   |          | 表单项的数据源，包含 API 接口、接口参数、处理函数                                                                                                                                 |
-| showName        | object   |          | 显示在选项中的名称的键名                                                                                                                                                          |
-| showValue       | object   |          | 选项值的键名                                                                                                                                                                      |
-| colProps        | object   |          | 在 type=='Row'作为根节点时有效，用于设置表单项外层的 props                                                                                                                        |
-| optionSlot      | function |          | 用于自定义选项渲染内容的函数，接收两个参数(item, h)，item为选项数据，h为渲染函数                                                                                                  |
-| uploadSlots     | object   |          | 上传组件的插槽配置，包含 default/trigger/tip/file/fileList 等插槽                                                                                                                 |
-| custom          | object   |          | 特殊配置项，如 select 的 group 分组等，{ group: boolean }                                                                                                                         |
+## 组件属性 {#props}
 
-## Type
+| 属性 | 类型 | 用途与默认值 |
+| --- | --- | --- |
+| `form` | FormSchema | 必传。由字段、行和标题组成的数组 |
+| `v-model` | 对象 | 对应 `modelValue`，默认空对象。初始化时传入值优先于字段默认值 |
+| `model` | 字符串 | 默认 `form`。设为 `search` 时使用行内布局和搜索按钮 |
+| `status` | 字符串 | 默认 `create`。影响提交文案并传给 `visitable`。设为 `view` 不会自动禁用控件 |
+| `strict` | 布尔值 | 默认关闭。开启后只渲染[内置控件](#type) |
+| `enableSpin` | 布尔值 | 默认关闭。仅在表单模式下为数据源请求显示[加载遮罩](../examples/enable-spin) |
+| `singleStepErrorTip` | 布尔值 | 搜索模式默认汇总校验失败的字段名。开启后只提示第一条错误 |
 
-理论上末级组件都可以作为表单项（通过 props 设置的均可，slot 配置的暂不支持）Title 为特殊组件，用于分组；
+### 布局与操作
 
-| 参数名称       | 类型   | 是否必选 | 说明                 |
-| :------------- | :----- | :------- | :------------------- |
-| Input          | string | true     | 输入框               |
-| Select         | string | true     | 选择器               |
-| DatePicker     | string | true     | 日期选择器           |
-| TimePicker     | string | true     | 时间选择器           |
-| InputNumber    | string | true     | 数字输入框           |
-| Switch         | string | true     | 开关                 |
-| Checkbox       | string | true     | 多选框               |
-| CheckkboxGroup | string | true     | 多选框组             |
-| Radio          | string | true     | 单选框               |
-| RadioGroup     | string | true     | 单选框组             |
-| Cascader       | string | true     | 级联选择器           |
-| Rate           | string | true     | 评分                 |
-| Row            | string | true     | 行                   |
-| Title          | string | true     | 自定义 Title，类似行 |
-| Upload         | string | true     | 文件上传组件         |
+| 属性 | 说明 |
+| --- | --- |
+| `inlineBlock` | 默认关闭。开启后省略普通字段外层行容器，可配合 `formProps.inline` 使用 |
+| `formProps` | 传给 ElForm 的属性。扩展属性 `hideLabel` 可隐藏标签 |
+| `formEvents` | 传给 ElForm 的事件，如 `onValidate` |
+| `formItemProps` | 所有 ElFormItem 的默认属性，字段级同名配置优先 |
+| `formRowProps` | 行及底部按钮行的默认属性，默认 `{ gutter: 10 }` |
+| `formColProps` | 行内字段的默认列宽，默认 `{ xs: 24, sm: 12, md: 12, lg: 6 }` |
+| `showFooter` | 默认开启。控制表单底部按钮行。搜索模式需传入空的 `action` 数组隐藏按钮 |
+| `footerRowProps` | 覆盖底部按钮行属性，默认靠右 |
+| `action` | 默认按 `['submit', 'reset']` 的顺序显示按钮 |
+| `actionProps` | 按按钮名配置文案、属性和事件，见[按钮配置](#actionprops) |
 
-## UploadSlots
+## 字段配置 {#form}
 
-| 参数名称 | 类型                   | 说明                            |
-| :------- | :--------------------- | :------------------------------ |
-| default  | (h) => VNode           | 触发文件选择框的内容            |
-| trigger  | (h) => VNode           | 触发文件选择框的内容(同default) |
-| tip      | (h) => VNode           | 提示说明文字                    |
-| file     | (file, h) => VNode     | 文件列表项的内容                |
-| fileList | (fileList, h) => VNode | 完整的文件列表                  |
+数据字段需要非空且全表唯一的 `key`，行和标题可省略。替换配置时保留同名字段的当前值，移除已删除字段的数据、规则和引用。[动态配置示例](../examples/update-mechanism)
 
-## Select 高级配置
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `key` | 字符串 | 模型属性名，例如 `quantity` |
+| `type` | 字符串 | 组件注册名，例如 `el-input-number`。纯隐藏字段可省略 |
+| `name` | 字符串 | 标签文字，也用于生成占位符和校验提示 |
+| `value` | 任意值 | 未指定时，数字输入框为 `null`，多选框组为 `[]`，其他字段为 `undefined` |
+| `placeholder` | 字符串 | 覆盖自动生成的输入提示 |
+| `hidden` | 布尔值 | 为真时不渲染，值仍保留在提交数据中 |
+| `visitable` | 函数 | `(status, values) => boolean`，返回真时显示。见[字段控制](../guide/linkage) |
+| `required` | 布尔值 | 在自定义规则前添加必填规则 |
+| `requiredType` | 字符串 | 指定必填校验的数据类型，不会转换字段值 |
+| `rules` | 数组 | 自定义[校验规则](#rules) |
+| `source` | 对象 | [静态选项或远程请求](#source) |
+| `effectKeys` | 字符串数组 | 用户更新此字段时需要重新请求的目标字段 |
 
-### 分组选择器
+### 组件与插槽
 
-通过设置 `custom.group: true` 来启用分组功能，数据源需要按照分组格式提供：
+| 字段 | 说明 |
+| --- | --- |
+| `componentProps` | 控件属性，如 `clearable`。行节点上用于配置 ElRow |
+| `componentEvents` | 控件事件，如 `onChange`。自定义 `'onUpdate:modelValue'` 在内部赋值后执行 |
+| `formItemProps` | 覆盖当前 ElFormItem 的属性，例如 `labelWidth` |
+| `colProps` | 行内字段外层 ElCol 的属性，见[布局示例](../guide/layout) |
+| `children` | `el-row` 下的字段或嵌套行 |
+| `class` | 字段、行或标题的类名 |
+| `style` | 行或标题样式。控件样式用 `componentProps.style` |
+| `tips` | 标签旁的提示文字，需要注册 QuestionFilled 图标 |
+| `tipLabelProps` | 提示弹层的属性 |
+| `slot` | 普通控件的默认插槽，接收 Vue 的 `h` 函数 |
+| `optionSlot` | 自定义[选择器](#select)选项内容 |
+| `uploadSlots` | [上传控件插槽](#uploadslots) |
+
+## 内置类型 {#type}
+
+下表列出严格模式接受的控件名和默认必填校验类型。自定义组件需全局注册并关闭 `strict`，通过 `modelValue` 和 `update:modelValue` 绑定值。
+
+| 类型 | 控件 |
+| --- | --- |
+| `string` | el-input、el-autocomplete、el-select、el-select-v2、el-radio-group、el-time-select、el-color-picker |
+| `number` | el-input-number、el-rate、el-slider |
+| `boolean` | el-switch、el-checkbox、el-radio |
+| `array` | el-checkbox-group、el-cascader、el-transfer、el-upload |
+| `date` | el-date-picker、el-time-picker |
+
+选择器多选时自动按数组校验，单选返回对象时按对象校验。日期范围、格式化日期和数字选项可用 `requiredType` 指定实际类型。布局节点使用 `el-row`、`Title` 或 `title`。
+
+## 数据源与联动 {#source}
+
+省份字段的 `effectKeys: ['city']` 表示刷新城市。城市字段的 `source.effectKeys: ['province']` 表示请求携带省份。需要程序回填也联动时，在城市数据源上开启 `autoRefresh` 即可。
+
+| source 属性 | 说明 |
+| --- | --- |
+| `data` | 静态选项数组或分组对象。配置请求时作为初始数据 |
+| `requestFunction` | `async (params) => options`，初始化和刷新时调用 |
+| `params` | 静态请求参数。同名依赖值会覆盖静态参数 |
+| `effectKeys` | 从当前模型读取的参数名数组 |
+| `effectKeysHandle` | 有依赖时接收 `{ params, formValues, sourceData, effectKeys }`，返回最终参数 |
+| `autoRefresh` | 默认关闭。开启后依赖值变化会刷新选项，包括回填和重置。不会自动清空已选值 |
+| `handle` | `(response, params, formValues) => options`，转换响应，支持异步处理 |
+| `returnSource` | 将该字段完整数据源放入提交结果的 `sourceData` |
+
+同一字段只有最新请求能写入。手动覆盖或移除字段会使旧响应失效。失败时可监听 `source-error` 并调用 `updateRequestSource(key)` 重试。[体验联动与重试](../examples/linked-fields)
+
+## 选择器 {#select}
+
+| 字段 | 说明 |
+| --- | --- |
+| `options` | 静态选项数组。选择器优先使用它，需要远程刷新时只配置 `source` |
+| `showName` | 普通选择器和单选、多选框组的显示键，默认 `label` |
+| `showValue` | 选项值的键名，默认 `value` |
+| `optionProps` | 传给普通选项、单选框或多选框的属性 |
+| `custom.group` | 普通选择器按组名渲染分组对象 |
+| `custom.returnObject` | 普通选择器将选中对象写入模型。要返回全部选项请用 `source.returnSource` |
+| `optionSlot` | 普通选择器接收 `(option, h)`，虚拟选择器接收 `(scope, h)`，从 `scope.item` 读取选项 |
 
 ```js
-{
-  type: 'el-select',
-  key: 'department',
-  name: '部门',
-  custom: { group: true },
-  source: {
-    data: {
-      '技术部': [
-        { label: '前端组', value: 'fe' },
-        { label: '后端组', value: 'be' }
-      ],
-      '产品部': [
-        { label: '产品组', value: 'pm' },
-        { label: 'UI组', value: 'ui' }
-      ]
-    }
-  }
+const department = {
+  type: 'el-select', key: 'department', name: '部门',
+  showName: 'name', showValue: 'id',
+  custom: { group: true, returnObject: true },
+  source: { data: { 技术部: [{ id: 0, name: '前端组' }] } },
+  optionSlot: (item, h) => h('strong', item.name),
 }
 ```
 
-### 返回更多的数据
+[分组选择](../examples/select) · [虚拟选择器](../examples/select-v2) · [提交额外数据](../examples/extra-data)
 
-通过设置 `custom.returnObject` 为 true 来返回整个选项选中的数据object
+## 上传插槽 {#uploadslots}
 
-```js
-{
-  type: 'el-select',
-  key: 'user',
-  name: '用户选择',
-  custom: { returnObject: true }
-}
-```
+`el-upload` 将文件列表写入字段值。以下渲染函数配置在 `uploadSlots` 下。[查看上传示例](../examples/upload)
 
-### 自定义选项模板
+| 插槽 | 参数与用途 |
+| --- | --- |
+| `default` | `(h)`，上传入口。与 trigger 均省略时显示默认按钮 |
+| `trigger` | `(h)`，自定义文件选择按钮 |
+| `tip` | `(h)`，格式或大小提示 |
+| `file` | `(scope, h)`，通过 `scope.file` 访问文件 |
+| `fileList` | 透传给底层组件，是否渲染取决于组件版本。自定义单项请使用 `file` |
 
-通过 `optionSlot` 函数来自定义选项的渲染内容：
+## 校验规则 {#rules}
 
-```js
-{
-  type: 'el-select',
-  key: 'user',
-  name: '用户选择',
-  optionSlot: (item, h) => {
-    return h('div', { class: 'custom-option' }, [
-      h('img', { src: item.avatar }),
-      h('span', { class: 'label' }, item.name),
-      h('span', { class: 'description' }, item.description)
-    ])
-  }
-}
-```
-
-## Rules
-
-| 参数名称  | 类型     | 是否必选 | 说明                                                                           |
-| :-------- | :------- | :------- | :----------------------------------------------------------------------------- |
-| required  | boolean  |          | 是否必填                                                                       |
-| message   | string   |          | 校验未通过时的提示信息                                                         |
-| trigger   | string   |          | 触发校验的时机，可选值为 'blur'、'change'、'input'、'submit'、'manual'         |
-| pattern   | RegExp   |          | 正则表达式校验规则                                                             |
-| validator | function |          | 自定义校验规则，接收两个参数，第一个参数为表单项的值，第二个参数为表单项的配置 |
-
-参考：
+`rules` 是规则数组。用 `message` 设置提示，`trigger` 常用 `blur` 或 `change`。可以用 `pattern` 匹配字符串，也可以提供校验函数。
 
 ```js
-
-              [{
-              message: '装完时间不能大于卸完时间',
-                trigger: 'change',
-                validator: this.validateShiftLoadAndDumpTime
-              },
-              ....,
-              {
-                required: true,
-                message: '请输入正整数',
-                trigger: ['change'],
-                pattern: /^[1-9]\d*$/
-              }]
-
-```
-
-## Source
-
-| 参数名称         | 类型           | 是否必选 | 说明                                                                                          |
-| :--------------- | :------------- | :------- | :-------------------------------------------------------------------------------------------- |
-| requestFunction  | async function |          | 获取数据的异步函数                                                                            |
-| params           | object         |          | 数据源的 API 接口静态参数                                                                     |
-| handle           | function       |          | 数据源的处理函数，第一个参数为接口返回的数据,第二个参数为请求参数，第三个参数是 form          |
-| effectKeys       | array          |          | form 中设置为请求参数的 key 集合，作为接口的请求参数参与请求                                  |
-| effectKeysHandle | function       |          | effectKeys 参数值的处理函数返回值作为请求方法的参数                                           |
-| data             | array          |          | 手动设置的数据源的数据（配合 showName/showValue）requestFunction 的优先级高于 data 设置的数据 |
-| returnSource     | boolean        |          | 是否返回数据源                                                                                |
-
-### Data
-
-| 参数名称 | 类型   | 是否必选 | 说明                    |
-| :------- | :----- | :------- | :---------------------- |
-| label    | string |          | 显示在表单的 label 名称 |
-| value    | any    |          | 对应值                  |
-
-参考：
-
-```js
-//默认使用label和value也可以通过设置showValue和showName修改keyName
-;[
-	({
-		label: '是',
-		value: true,
-	},
-	{
-		label: '否',
-		value: false,
-	}),
-]
-```
-
-## ActionProps
-
-| 参数名称        | 类型   | 是否必选 | 说明                                                |
-| :-------------- | :----- | :------- | :-------------------------------------------------- |
-| componentProps  | object |          | 按钮组件的 props 配置，如 'type'、'size'、'icon' 等 |
-| componentEvents | object |          | 按钮组件的事件，如 'on-click' 等                    |
-| text            | string |          | 按钮的文字                                          |
-
-示例：
-
-```js
-// 重写默认的搜索重置按钮
-   actionProps: {
-        submit: {
-          componentProps: {
-            type: 'primary',
-            icon: 'md-search',
-          },
-          text: '查询'
-        },
-        reset: {
-         componentProps: {
-            type: 'default',
-            icon: 'md-refresh',
-          },
-          text: '重置'
-        },
-      },
-
-//配合aciton 增加新的按钮
-action: ['submit', 'reset', 'add'],
-actionProps: {
-
-  add: {
-    componentProps: {
-      type: 'primary',
-      icon: 'md-add',
-    },
-    compoentsEvents: {
-      'on-click': () => {
-        this.$router.push({
-          path: '/add',
-        })
-      },
-    },
-    text: '新增'
+const rules = [{
+  trigger: 'blur',
+  validator(_rule, value, callback) {
+    if (value < 1) return callback(new Error('数量至少为 1'))
+    callback()
   },
-},
+}]
 ```
 
-## FormProps
+[字段校验示例](../guide/rules) · [Element Plus 表单属性和校验](https://element-plus.org/zh-CN/component/form.html)
 
-element-plus form 的全量配置
-参考链接：https://element-plus.org/zh-CN/component/form.html
+## 按钮配置 {#actionprops}
 
-## FormItemProps
+按 `action` 中的名称设置 `actionProps`。为内置按钮提供 `onClick` 会替换默认行为。[表单操作](../guide/action)
 
-element-plus form-item 的全量配置
-参考链接：https://element-plus.org/zh-CN/component/form.html
+```js
+const action = ['submit', 'reset', 'preview']
+const actionProps = {
+  submit: { text: '保存草稿' },
+  preview: {
+    text: '预览',
+    componentProps: { type: 'info' },
+    componentEvents: { onClick: () => console.log('预览') },
+  },
+}
+```
 
-## FooterRowProps
+## 实例方法 {#method}
 
-element-plus row 的全量配置
-参考链接：https://element-plus.org/zh-CN/component/layout.html
+用 `<FlyElForm ref="editor" :form="fields" />` 绑定实例，挂载后通过 `editor.value` 调用。
 
-## Events
+| 方法 | 行为 |
+| --- | --- |
+| `submit()` | 异步校验，成功或未通过时触发一次 `submit` 事件 |
+| `asyncSubmit()` | 返回 `Promise<SubmitResult>`，不触发提交事件 |
+| `reset()` | 恢复字段初始值，清除校验提示并触发 `reset` |
+| `setFormValues(data)` | 先恢复初始值，再回填已有字段 |
+| `patchFormValues(data)` | 只更新传入的已有字段，其余值保持不变 |
+| `setKeyValue(key, value)` | 更新一个已有字段 |
+| `getFormValues()` | 返回当前响应式模型，直接修改会影响表单 |
+| `clearValidate(keys?)` | 清除指定字段或全部校验提示，可传键名或键名数组 |
+| `updateSource(items)` | 传入 `[{ key, value }]` 手动覆盖数据源，省略 `value` 时重新请求 |
+| `updateRequestSource(keys)` | 重新请求一个或多个字段，接收键名或键名数组 |
+| `isSourceLoading(key)` | 返回该字段是否有尚未完成的有效请求 |
+| `getFormRef()` | 获取底层 ElForm 实例 |
+| `getComponentRefByKey(key)` | 获取字段组件实例，未渲染或已移除时返回 `null` |
 
-| 事件名称 | 说明         | 回调参数 |
-| :------- | :----------- | :------- |
-| submit   | 表单提交事件 | formData |
-| reset    | 表单重置事件 |          |
+整体替换 `v-model` 时，省略的配置字段恢复配置默认值，省略的额外属性会被移除。首次挂载时传入的字段值会作为重置基准。[体验回填与重置](../guide/methods)
 
-### FormData 参数
+## 事件与提交结果 {#events}
 
-| 参数名称   | 说明         | 类型    |
-| :--------- | :----------- | :------ |
-| valid      | 是否通过校验 | boolean |
-| formvalues | 表单对象     | object  |
+| 事件 | 参数 |
+| --- | --- |
+| `update:modelValue` | 当前模型，用于双向绑定 |
+| `submit` | 校验结果对象，结构见下方 |
+| `reset` | 无参数 |
+| `source-error` | `{ key, error }`，对应请求或数据处理失败的字段和错误 |
 
-## Method
+`SubmitResult` 包含 `valid` 和 `formValues`。校验未通过时还包含 `errors`。启用 `source.returnSource` 的字段会出现在 `sourceData` 中。提交执行校验，不会自动发送保存请求。
 
-| 方法名称             | 说明                             | 参数                    | 返回值                                                                                                          |
-| :------------------- | :------------------------------- | :---------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| submit               | 仅触发表单 submit                |                         |                                                                                                                 |
-| asyncSubmit          | 触发校验并返回校验结果和表单数据 |                         | 最常用的方法。它是异步的，会返回一个包含 valid（是否通过）、formValues（表单数据）和 errors（错误详情）的对象。 |
-| reset                | 重置表单校验摒并清空表单         |                         |                                                                                                                 |
-| setFormValues        | 设置表单值（表单复现）           | form                    |                                                                                                                 |
-| setKeyValue          | 设置表单某个key的数据            | (key, value)            |                                                                                                                 |
-| getFormValues        | 获取表单数据                     |                         |                                                                                                                 |
-| updateSource         | 更新数据源                       | [{key:String,value:[]}] |                                                                                                                 |
-| updateRequestSource  | 更新配置接口的数据源             | [key] ｜ key            |                                                                                                                 |
-| getFormRef           | 获取表单实例                     |                         | 返回 form 组件的 ref 实例                                                                                       |
-| getComponentRefByKey | 获取表单组件实例                 | key                     | 返回该 key 值的 ref 实例                                                                                        |
+## TypeScript {#typescript}
+
+```ts
+import { ref } from 'vue'
+import type { FlyElFormInstance, FormSchema, SubmitResult } from 'fly-el-form'
+
+const editor = ref<FlyElFormInstance>()
+const fields: FormSchema = [
+  { key: 'count', name: '数量', type: 'el-input-number', value: 0 },
+]
+async function save() {
+  if (!editor.value) return
+  const result: SubmitResult = await editor.value.asyncSubmit()
+  if (result.valid) console.log(result.formValues)
+}
+```
+
+还可导入 `FormItem`、`FormValues` 和 `Source` 类型。自定义字段组件在 FlyElForm 内调用 `useFormValues<T>()` 可获取当前模型的响应式引用。[自定义组件示例](../examples/custom-component)
